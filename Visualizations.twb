@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2023.1.0' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences>
+    <color-palette name='Tableau 10' type='regular'>
+      <color>#4E79A7</color>
+      <color>#F28E2B</color>
+      <color>#E15759</color>
+      <color>#76B7B2</color>
+      <color>#59A14F</color>
+      <color>#EDC948</color>
+      <color>#B07AA1</color>
+      <color>#FF9DA7</color>
+      <color>#9C755F</color>
+      <color>#BAB0AC</color>
+    </color-palette>
+  </preferences>
+  <datasources>
+    <datasource caption='Air Quality Data' name='AirQualityData' inline='true'>
+      <connection class='textscan' filename='AirQualityData_Sample.csv' charset='UTF-8'
+                  separator=',' locale='en_GB'>
+        <relation name='AirQualityData_Sample.csv' table='[AirQualityData_Sample#csv]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>DateTime</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateTime]</local-name>
+            <parent-name>[AirQualityData_Sample#csv]</parent-name>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NO2_Concentration_ug_m3</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[NO2_Concentration_ug_m3]</local-name>
+            <parent-name>[AirQualityData_Sample#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CO_Concentration_mg_m3</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[CO_Concentration_mg_m3]</local-name>
+            <parent-name>[AirQualityData_Sample#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NOx_Concentration_ug_m3</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[NOx_Concentration_ug_m3]</local-name>
+            <parent-name>[AirQualityData_Sample#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>O3_Concentration_ug_m3</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[O3_Concentration_ug_m3]</local-name>
+            <parent-name>[AirQualityData_Sample#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PM10_Concentration_ug_m3</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[PM10_Concentration_ug_m3]</local-name>
+            <parent-name>[AirQualityData_Sample#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Temperature_C</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Temperature_C]</local-name>
+            <parent-name>[AirQualityData_Sample#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Relative_Humidity_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Relative_Humidity_pct]</local-name>
+            <parent-name>[AirQualityData_Sample#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Absolute_Humidity_g_m3</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Absolute_Humidity_g_m3]</local-name>
+            <parent-name>[AirQualityData_Sample#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Benzene_Concentration_ug_m3</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Benzene_Concentration_ug_m3]</local-name>
+            <parent-name>[AirQualityData_Sample#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column datatype='datetime' name='[DateTime]' role='dimension' type='ordinal' caption='Date Time' />
+      <column datatype='real' name='[NO2_Concentration_ug_m3]' role='measure' type='quantitative' caption='NO2 Concentration (µg/m³)' />
+      <column datatype='real' name='[CO_Concentration_mg_m3]' role='measure' type='quantitative' caption='CO Concentration (mg/m³)' />
+      <column datatype='real' name='[NOx_Concentration_ug_m3]' role='measure' type='quantitative' caption='NOx Concentration (µg/m³)' />
+      <column datatype='real' name='[O3_Concentration_ug_m3]' role='measure' type='quantitative' caption='O3 Concentration (µg/m³)' />
+      <column datatype='real' name='[PM10_Concentration_ug_m3]' role='measure' type='quantitative' caption='PM10 Concentration (µg/m³)' />
+      <column datatype='real' name='[Temperature_C]' role='measure' type='quantitative' caption='Temperature (°C)' />
+      <column datatype='real' name='[Relative_Humidity_pct]' role='measure' type='quantitative' caption='Relative Humidity (%)' />
+      <column datatype='real' name='[Absolute_Humidity_g_m3]' role='measure' type='quantitative' caption='Absolute Humidity (g/m³)' />
+      <column datatype='real' name='[Benzene_Concentration_ug_m3]' role='measure' type='quantitative' caption='Benzene Concentration (µg/m³)' />
+      <!-- Calculated Fields -->
+      <column caption='Hour of Day' datatype='integer' name='[Hour]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATEPART(&apos;hour&apos;,[DateTime])' />
+      </column>
+      <column caption='Day of Week' datatype='string' name='[DayOfWeek]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='DATENAME(&apos;weekday&apos;,[DateTime])' />
+      </column>
+      <column caption='Month' datatype='string' name='[Month]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATENAME(&apos;month&apos;,[DateTime])' />
+      </column>
+      <column caption='AQI Category' datatype='string' name='[AQI_Category]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [NO2_Concentration_ug_m3] &lt; 25 THEN &quot;Good&quot;
+ELSEIF [NO2_Concentration_ug_m3] &lt; 50 THEN &quot;Moderate&quot;
+ELSEIF [NO2_Concentration_ug_m3] &lt; 100 THEN &quot;Unhealthy for Sensitive Groups&quot;
+ELSEIF [NO2_Concentration_ug_m3] &lt; 200 THEN &quot;Unhealthy&quot;
+ELSE &quot;Very Unhealthy&quot;
+END' />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <!-- Sheet 1: NO2 and CO Time-Series Trend -->
+    <worksheet name='NO2 CO Trend'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Air Quality Data' name='AirQualityData' />
+          </datasources>
+          <datasource-dependencies datasource='AirQualityData'>
+            <column name='[DateTime]' />
+            <column name='[NO2_Concentration_ug_m3]' />
+            <column name='[CO_Concentration_mg_m3]' />
+          </datasource-dependencies>
+          <shelf-config>
+            <shelf-name>Columns</shelf-name>
+            <shelf-name>Rows</shelf-name>
+            <shelf-name>Marks</shelf-name>
+          </shelf-config>
+        </view>
+        <style />
+      </table>
+      <simple-id uuid='{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}' />
+    </worksheet>
+    <!-- Sheet 2: Pollutant Distribution by Hour -->
+    <worksheet name='Diurnal Pollutant Profile'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Air Quality Data' name='AirQualityData' />
+          </datasources>
+          <datasource-dependencies datasource='AirQualityData'>
+            <column name='[Hour]' />
+            <column name='[NO2_Concentration_ug_m3]' />
+            <column name='[O3_Concentration_ug_m3]' />
+          </datasource-dependencies>
+        </view>
+        <style />
+      </table>
+      <simple-id uuid='{B2C3D4E5-F6A7-8901-BCDE-F12345678901}' />
+    </worksheet>
+    <!-- Sheet 3: O3 vs Temperature Scatter -->
+    <worksheet name='O3 vs Temperature'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Air Quality Data' name='AirQualityData' />
+          </datasources>
+          <datasource-dependencies datasource='AirQualityData'>
+            <column name='[Temperature_C]' />
+            <column name='[O3_Concentration_ug_m3]' />
+          </datasource-dependencies>
+        </view>
+        <style />
+      </table>
+      <simple-id uuid='{C3D4E5F6-A7B8-9012-CDEF-123456789012}' />
+    </worksheet>
+    <!-- Sheet 4: AQI Category Distribution -->
+    <worksheet name='AQI Distribution'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Air Quality Data' name='AirQualityData' />
+          </datasources>
+          <datasource-dependencies datasource='AirQualityData'>
+            <column name='[AQI_Category]' />
+            <column name='[NO2_Concentration_ug_m3]' />
+          </datasource-dependencies>
+        </view>
+        <style />
+      </table>
+      <simple-id uuid='{D4E5F6A7-B8C9-0123-DEF0-234567890123}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Air Quality Dashboard'>
+      <size maxheight='768' maxwidth='1024' minheight='768' minwidth='1024' />
+      <zones>
+        <zone h='50000' type='layout-flow' w='100000' x='0' y='0'>
+          <zone h='50000' name='NO2 CO Trend' w='100000' x='0' y='0' />
+        </zone>
+        <zone h='50000' type='layout-flow' w='100000' x='0' y='50000'>
+          <zone h='50000' name='O3 vs Temperature' w='50000' x='0' y='50000' />
+          <zone h='50000' name='AQI Distribution' w='50000' x='50000' y='50000' />
+        </zone>
+      </zones>
+      <simple-id uuid='{E5F6A7B8-C9D0-1234-EF01-345678901234}' />
+    </dashboard>
+  </dashboards>
+</workbook>

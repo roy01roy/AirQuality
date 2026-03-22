@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2023.1.0' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences>
+    <color-palette name='Tableau 10' type='regular'>
+      <color>#4E79A7</color>
+      <color>#F28E2B</color>
+      <color>#E15759</color>
+      <color>#76B7B2</color>
+      <color>#59A14F</color>
+    </color-palette>
+  </preferences>
+  <datasources>
+    <datasource caption='Model Results' name='ModelResults' inline='true'>
+      <connection class='textscan' filename='ModelResults.csv' charset='UTF-8' separator=','>
+        <relation name='ModelResults.csv' table='[ModelResults#csv]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>Model</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Model]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>RMSE</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[RMSE]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MAE</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[MAE]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MAPE</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[MAPE]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>R2</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[R2]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Train_Samples</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Train_Samples]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Test_Samples</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Test_Samples]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Target_Variable</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Target_Variable]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Forecast_Horizon_Hours</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Forecast_Horizon_Hours]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Sequence_Length_Hours</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Sequence_Length_Hours]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Notes</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Notes]</local-name>
+            <parent-name>[ModelResults#csv]</parent-name>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column datatype='string' name='[Model]' role='dimension' type='nominal' caption='Model' />
+      <column datatype='real' name='[RMSE]' role='measure' type='quantitative' caption='RMSE (µg/m³)' />
+      <column datatype='real' name='[MAE]' role='measure' type='quantitative' caption='MAE (µg/m³)' />
+      <column datatype='real' name='[MAPE]' role='measure' type='quantitative' caption='MAPE (%)' />
+      <column datatype='real' name='[R2]' role='measure' type='quantitative' caption='R² Score' />
+      <column datatype='string' name='[Notes]' role='dimension' type='nominal' caption='Notes' />
+      <column datatype='integer' name='[Train_Samples]' role='measure' type='quantitative' caption='Train Samples' />
+      <column datatype='integer' name='[Test_Samples]' role='measure' type='quantitative' caption='Test Samples' />
+      <column datatype='string' name='[Target_Variable]' role='dimension' type='nominal' caption='Target Variable' />
+      <column datatype='integer' name='[Forecast_Horizon_Hours]' role='measure' type='quantitative' caption='Forecast Horizon (Hours)' />
+      <column datatype='string' name='[Sequence_Length_Hours]' role='dimension' type='nominal' caption='Sequence Length (Hours)' />
+      <!-- Calculated: Better Model indicator -->
+      <column caption='Performance Rank' datatype='string' name='[Rank]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [R2] = MAX([R2]) THEN &quot;Best Model ★&quot; ELSE &quot;Baseline&quot; END' />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <!-- Sheet 1: RMSE Comparison Bar Chart -->
+    <worksheet name='RMSE Comparison'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Model Results' name='ModelResults' />
+          </datasources>
+          <datasource-dependencies datasource='ModelResults'>
+            <column name='[Model]' />
+            <column name='[RMSE]' />
+          </datasource-dependencies>
+        </view>
+        <style />
+      </table>
+      <simple-id uuid='{F6A7B8C9-D0E1-2345-F012-456789012345}' />
+    </worksheet>
+    <!-- Sheet 2: R² Score Comparison -->
+    <worksheet name='R2 Comparison'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Model Results' name='ModelResults' />
+          </datasources>
+          <datasource-dependencies datasource='ModelResults'>
+            <column name='[Model]' />
+            <column name='[R2]' />
+          </datasource-dependencies>
+        </view>
+        <style />
+      </table>
+      <simple-id uuid='{A7B8C9D0-E1F2-3456-0123-567890123456}' />
+    </worksheet>
+    <!-- Sheet 3: MAE and MAPE Comparison -->
+    <worksheet name='MAE MAPE Comparison'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Model Results' name='ModelResults' />
+          </datasources>
+          <datasource-dependencies datasource='ModelResults'>
+            <column name='[Model]' />
+            <column name='[MAE]' />
+            <column name='[MAPE]' />
+          </datasource-dependencies>
+        </view>
+        <style />
+      </table>
+      <simple-id uuid='{B8C9D0E1-F2A3-4567-1234-678901234567}' />
+    </worksheet>
+    <!-- Sheet 4: Full Metrics Table -->
+    <worksheet name='Metrics Summary Table'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Model Results' name='ModelResults' />
+          </datasources>
+          <datasource-dependencies datasource='ModelResults'>
+            <column name='[Model]' />
+            <column name='[RMSE]' />
+            <column name='[MAE]' />
+            <column name='[MAPE]' />
+            <column name='[R2]' />
+            <column name='[Notes]' />
+          </datasource-dependencies>
+        </view>
+        <style />
+      </table>
+      <simple-id uuid='{C9D0E1F2-A3B4-5678-2345-789012345678}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Model Evaluation Dashboard'>
+      <size maxheight='768' maxwidth='1024' minheight='768' minwidth='1024' />
+      <zones>
+        <zone h='50000' type='layout-flow' w='100000' x='0' y='0'>
+          <zone h='50000' name='RMSE Comparison' w='50000' x='0' y='0' />
+          <zone h='50000' name='R2 Comparison' w='50000' x='50000' y='0' />
+        </zone>
+        <zone h='50000' type='layout-flow' w='100000' x='0' y='50000'>
+          <zone h='50000' name='MAE MAPE Comparison' w='50000' x='0' y='50000' />
+          <zone h='50000' name='Metrics Summary Table' w='50000' x='50000' y='50000' />
+        </zone>
+      </zones>
+      <simple-id uuid='{D0E1F2A3-B4C5-6789-3456-890123456789}' />
+    </dashboard>
+  </dashboards>
+</workbook>
